@@ -4,10 +4,12 @@ import (
 	"context"
 	"time"
 	"ych-core/config/structure"
+	"ych-core/function"
 )
 
 var (
-	channelErr = make(chan error, 1)
+	channelHear = make(chan structure.LangHear)
+	channelErr  = make(chan error, 1)
 )
 
 func inspector(ctx context.Context, cancel context.CancelFunc) {
@@ -28,7 +30,8 @@ func inspector(ctx context.Context, cancel context.CancelFunc) {
 func Start(ctx context.Context, cancel context.CancelFunc, cfg *structure.Configure) {
 	go inspector(ctx, cancel)
 
-	time.Sleep(100 * time.Second)
 	// funcionalidades
+	go function.NewHear(ctx, cfg, channelHear, channelErr)
 
+	time.Sleep(100 * time.Second)
 }

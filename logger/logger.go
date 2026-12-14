@@ -1,26 +1,39 @@
 package logger
 
 import (
-	"embed"
 	_ "embed"
-	"ych-core/config/structure"
+	"log/slog"
+	"ych-core/logger/language"
 )
 
-//go:embed language/*.json
-var lib embed.FS
-
-var Language *structure.Language = &structure.Language{
-	Use: "us", Lib: &lib,
-}
-
-func Warn(code string) string {
-	return Language.Structure.Warn[code]
+var Language language.ContentLang = language.ContentLang{
+	Library: &language.LibraryLogger,
 }
 
 func Info(code string) string {
-	return Language.Structure.Info[code]
+	value, ok := Language.Content.Info[code]
+	if !ok {
+		slog.Error("missing language key", slog.String("key", code))
+		return ""
+	}
+	return value
+
+}
+
+func Warn(code string) string {
+	value, ok := Language.Content.Warn[code]
+	if !ok {
+		slog.Error("missing language key: %s", slog.String("key", code))
+		return ""
+	}
+	return value
 }
 
 func Err(code string) string {
-	return Language.Structure.Errors[code]
+	value, ok := Language.Content.Errors[code]
+	if !ok {
+		slog.Error("missing language key: %s", slog.String("key", code))
+		return ""
+	}
+	return value
 }
