@@ -4,7 +4,8 @@
     }, 
 
     "info": {
-        "Ix8972": "successful connection with the client"
+        "Ix8972": "successful connection with the client",
+        "Ix8973": "client disconnected..."
     },
 
     "errors": {

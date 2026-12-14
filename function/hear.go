@@ -87,12 +87,15 @@ func NewHear(
 
 		go func(conn net.Conn) {
 			slog.Info(logger.Info("Ix8972"))
+			defer slog.Info(logger.Info("Ix8973"))
 			defer conn.Close()
 
 			stop := context.AfterFunc(ctx, func() { conn.Close() })
 			defer stop()
 
 			decoder := json.NewDecoder(conn)
+			decoder.DisallowUnknownFields()
+
 			for {
 				var message structure.LangHear
 

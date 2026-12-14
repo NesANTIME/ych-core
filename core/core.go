@@ -2,7 +2,6 @@ package core
 
 import (
 	"context"
-	"time"
 	"ych-core/config/structure"
 	"ych-core/function"
 )
@@ -33,5 +32,4 @@ func Start(ctx context.Context, cancel context.CancelFunc, cfg *structure.Config
 	// funcionalidades
 	go function.NewHear(ctx, cfg, channelHear, channelErr)
 
-	time.Sleep(100 * time.Second)
 }
