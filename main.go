@@ -6,20 +6,22 @@ import (
 	"os"
 	"ych-core/config"
 	"ych-core/core"
+	"ych-core/logger"
 )
 
 func main() {
 	ctx, cancel := context.WithCancel(context.Background())
-	defer cancel()
 
-	logger := slog.New(slog.NewJSONHandler(os.Stdout, nil))
-	slog.SetDefault(logger)
+	logs := slog.New(slog.NewJSONHandler(os.Stdout, nil))
+	slog.SetDefault(logs)
 
-	configuration, err := config.Load()
+	cfg, err := config.Load()
 	if err != nil {
-		os.Exit(1)
+		return
 	}
 
-	go core.Inspector(ctx, cancel)
-	core.Start(ctx, configuration)
+	logger.Language.SetUse("us")
+	logger.Language.LoadLanguage()
+
+	core.Start(ctx, cancel, cfg)
 }

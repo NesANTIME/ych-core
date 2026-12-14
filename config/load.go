@@ -4,43 +4,38 @@ import (
 	"log/slog"
 	"os"
 	"path/filepath"
-	"ych-core/config/content"
+	"ych-core/config/structure"
 )
 
-func verifyDir(dir func() (string, error)) (string, error) {
-	path, err := dir()
-	if err != nil {
-		slog.Error("fallo al obtener directorios del usuario",
-			slog.String("directorio", path), slog.Any("error", err),
-		)
-		return "", err
-	}
-
-	path = filepath.Join(path, "youcanhack")
-	os.MkdirAll(path, 0755)
-
-	return path, nil
-}
-
-func Load() (*content.Config, error) {
+func Load() (*structure.Configure, error) {
 	var (
-		config content.Config
-		err    error
+		cfg structure.Configure
+		err error
 	)
 
-	// ---
+	// montaje de rutas de trabajo ---
+	cfg.WorkDir.Runtime, err = verifyDir(func() (string, error) {
+		diruntime := os.Getenv("XDG_RUNTIME_DIR")
+		if diruntime == "" {
+			slog.Error("Failed to get environment variable", slog.String("var", "XDG_RUNTIME_DIR"),
+				slog.Any("error", err),
+			)
+			return diruntime, err
+		}
+		return diruntime, nil
+	})
 
-	config.DirPath.Cache, err = verifyDir(os.UserCacheDir)
+	cfg.WorkDir.Cache, err = verifyDir(os.UserCacheDir)
 	if err != nil {
 		return nil, err
 	}
 
-	config.DirPath.Config, err = verifyDir(os.UserConfigDir)
+	cfg.WorkDir.Config, err = verifyDir(os.UserConfigDir)
 	if err != nil {
 		return nil, err
 	}
 
-	config.DirPath.Share, err = verifyDir(func() (string, error) {
+	cfg.WorkDir.Share, err = verifyDir(func() (string, error) {
 		path, err := os.UserHomeDir()
 		if err != nil {
 			return path, err
@@ -48,22 +43,17 @@ func Load() (*content.Config, error) {
 		return filepath.Join(path, ".local", "share"), nil
 	})
 
-	config.DirPath.Runtime, err = verifyDir(func() (string, error) {
-		dirRuntime := os.Getenv("XDG_RUNTIME_DIR")
+	// valores ---
+	cfg.PathFile.Settings = filepath.Join(cfg.WorkDir.Config, "config.toml")
+	cfg.PathFile.SocketHear = filepath.Join(cfg.WorkDir.Runtime, "hear.sock")
 
-		if dirRuntime == "" {
-			slog.Error("fallo al intentar obtener la variable de entorno",
-				slog.String("var", "XDG_RUNTIME_DIR"), slog.Any("error", err),
-			)
-			return dirRuntime, err
-		}
-		return dirRuntime, nil
-	})
+	// montaje de configuracion ---
+	settings, err := readSettings(cfg.PathFile.Settings)
+	if err != nil {
+		return nil, err
+	}
 
-	// ---
+	cfg.Setting = *settings
 
-	// socket de comunicacion
-	config.Path.SocketRequest = filepath.Join(config.DirPath.Runtime, "hear.sock")
-
-	return &config, nil
+	return &cfg, nil
 }

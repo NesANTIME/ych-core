@@ -3,32 +3,32 @@ package core
 import (
 	"context"
 	"time"
-	"ych-core/config/content"
-	"ych-core/core/function"
+	"ych-core/config/structure"
 )
 
 var (
-	channelHear = make(chan content.LengHear)
-	channelErr  = make(chan error, 1)
+	channelErr = make(chan error, 1)
 )
 
-func Inspector(ctx context.Context, cancel context.CancelFunc) {
+func inspector(ctx context.Context, cancel context.CancelFunc) {
+	defer cancel()
+
 	for {
 		select {
 		case <-ctx.Done():
 			return
-
 		case err := <-channelErr:
 			if err != nil {
-				cancel()
+				return
 			}
-			time.Sleep(1 * time.Second)
 		}
 	}
 }
 
-func Start(ctx context.Context, configuration *content.Config) {
-	go function.HearRequest(ctx, configuration, channelHear, channelErr)
+func Start(ctx context.Context, cancel context.CancelFunc, cfg *structure.Configure) {
+	go inspector(ctx, cancel)
 
 	time.Sleep(100 * time.Second)
+	// funcionalidades
+
 }

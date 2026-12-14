@@ -1,0 +1,19 @@
+{
+    "warn": {
+        "Wx98294W": "failed to decompress client request"
+    }, 
+
+    "info": {
+        "Ix8972": "successful connection with the client"
+    },
+
+    "errors": {
+        "0x00010U": "failed to open file 'sockHear'",
+        "0x00086U": "failed to acquire the block in 'sockHear'",
+        "0x00736U": "another instance is already running",
+        "0x00054U": "failed to restore 'socketHear'",
+        "0x00099U": "failed to connect to the communication channel",
+        "0x00983U": "failed to change access privileges to the communication channel",
+        "0x00023U": "failure to accept connection with client"
+    }
+}
