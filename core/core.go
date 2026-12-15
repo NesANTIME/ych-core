@@ -6,19 +6,14 @@ import (
 	"ych-core/function"
 )
 
-var (
-	channelHear = make(chan structure.LangHear)
-	channelErr  = make(chan error, 1)
-)
-
-func inspector(ctx context.Context, cancel context.CancelFunc) {
+func inspector(ctx context.Context, cancel context.CancelFunc, chErr chan error) {
 	defer cancel()
 
 	for {
 		select {
 		case <-ctx.Done():
 			return
-		case err := <-channelErr:
+		case err := <-chErr:
 			if err != nil {
 				return
 			}
@@ -27,9 +22,14 @@ func inspector(ctx context.Context, cancel context.CancelFunc) {
 }
 
 func Start(ctx context.Context, cancel context.CancelFunc, cfg *structure.Configure) {
-	go inspector(ctx, cancel)
+	var (
+		channelHear = make(chan structure.LangHear)
+		channelErr  = make(chan error, 1)
+	)
+
+	go inspector(ctx, cancel, channelErr)
 
 	// funcionalidades
-	go function.NewHear(ctx, cfg, channelHear, channelErr)
+	go function.RunHear(ctx, cfg, channelHear, channelErr)
 
 }

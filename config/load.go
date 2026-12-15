@@ -1,6 +1,7 @@
 package config
 
 import (
+	"errors"
 	"log/slog"
 	"os"
 	"path/filepath"
@@ -17,20 +18,11 @@ func Load() (*structure.Configure, error) {
 	cfg.WorkDir.Runtime, err = verifyDir(func() (string, error) {
 		diruntime := os.Getenv("XDG_RUNTIME_DIR")
 		if diruntime == "" {
-			slog.Error("Failed to get environment variable", slog.String("var", "XDG_RUNTIME_DIR"),
-				slog.Any("error", err),
-			)
-			return diruntime, err
+			slog.Error("Failed to get environment variable", slog.String("var", "XDG_RUNTIME_DIR"))
+			return diruntime, errors.New("XDG_RUNTIME_DIR is not defined")
 		}
 		return diruntime, nil
 	})
-
-	cfg.WorkDir.Cache, err = verifyDir(os.UserCacheDir)
-	if err != nil {
-		return nil, err
-	}
-
-	cfg.WorkDir.Config, err = verifyDir(os.UserConfigDir)
 	if err != nil {
 		return nil, err
 	}
@@ -42,6 +34,19 @@ func Load() (*structure.Configure, error) {
 		}
 		return filepath.Join(path, ".local", "share"), nil
 	})
+	if err != nil {
+		return nil, err
+	}
+
+	cfg.WorkDir.Cache, err = verifyDir(os.UserCacheDir)
+	if err != nil {
+		return nil, err
+	}
+
+	cfg.WorkDir.Config, err = verifyDir(os.UserConfigDir)
+	if err != nil {
+		return nil, err
+	}
 
 	// valores ---
 	cfg.PathFile.Settings = filepath.Join(cfg.WorkDir.Config, "config.toml")

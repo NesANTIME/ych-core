@@ -32,7 +32,7 @@ func Warn(code string) string {
 func Err(code string) string {
 	value, ok := Language.Content.Errors[code]
 	if !ok {
-		slog.Error("missing language key: %s", slog.String("key", code))
+		slog.Error("missing language key", slog.String("key", code))
 		return ""
 	}
 	return value

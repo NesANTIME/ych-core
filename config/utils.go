@@ -12,14 +12,20 @@ import (
 func verifyDir(pathdir func() (string, error)) (string, error) {
 	path, err := pathdir()
 	if err != nil {
-		slog.Error("Failed to retrieve user directories", slog.String("directory", path),
+		slog.Error("failed to retrieve user directories", slog.String("directory", path),
 			slog.Any("error", err),
 		)
 		return "", err
 	}
 
 	path = filepath.Join(path, "youcanhack")
-	os.MkdirAll(path, 0755)
+
+	if err := os.MkdirAll(path, 0755); err != nil {
+		slog.Error("failed to create directory", slog.String("directory", path),
+			slog.Any("error", err),
+		)
+		return "", err
+	}
 	return path, nil
 }
 

@@ -34,7 +34,7 @@ func acquireLock(pathfile string) (*os.File, error) {
 	return file, nil
 }
 
-func NewHear(
+func RunHear(
 	ctx context.Context, cfg *structure.Configure, chHear chan<- structure.LangHear,
 	chErr chan<- error) {
 
