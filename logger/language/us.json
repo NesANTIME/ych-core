@@ -1,0 +1,42 @@
+{
+    "information": {
+        "Ix8972": "successful connection with the client",
+        "Ix8973": "client disconnected...",
+        "Ix0938": "interface created successfully",
+        "Ix7311": "interface brought up successfully",
+        "Ix1368": "interface closed correctly",
+        "Ix2837": "the virtual machine has started successfully",
+        "Ix4532": "virtual machine state transition notification",
+        "Ix5627": "the virtual machine is shutting down",
+        "Ix2948": "starting shutdown of the you-can-hack (ych-core) service"
+    },
+
+    "warning": {
+        "Wx98294W": "the JSON message from the client could not be decoded",
+        "Wx92837W": "An instance of the virtual machine is already active",
+        "Wx23228W": "connection rejected: limit reached",
+        "Wx39480W": "he JSON message contains unexpected trailing data"
+    },
+
+    "errors": {
+        "0x00010U": "failed to open file 'sockHear'",
+        "0x00086U": "failed to acquire the block in 'sockHear'",
+        "0x00736U": "another instance is already running",
+        "0x00054U": "failed to restore 'socketHear'",
+        "0x00099U": "failed to connect to the communication channel",
+        "0x00983U": "failed to change access privileges to the communication channel",
+        "0x00023U": "failure to accept connection with client",
+        "0x00071I": "failed to create the TAP interface",
+        "0x00972I": "failed to find the interface",
+        "0x00032I": "failure when attempting to bring up the interface",
+        "0x00077I": "failure while attempting to close the TAP interface",
+        "0x00313Q": "failure—the machine is already running",
+        "0x00224Q": "failure, machine is not running",
+        "0x00232Q": "fault, machine is stopping",
+        "0x00420Q": "failure, machine command is empty",
+        "0x23244Q": "an unexpected error occurred while the virtual machine process was running",
+        "0x23824I": "reading the customer's order with the scanner",
+        "0x83171I": "listen channel closed: stopping order processing",
+        "0x31480I": "failure when attempting to initialize the daemon's functions"
+    }
+}
