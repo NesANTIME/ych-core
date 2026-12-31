@@ -37,6 +37,8 @@
         "0x23244Q": "an unexpected error occurred while the virtual machine process was running",
         "0x23824I": "reading the customer's order with the scanner",
         "0x83171I": "listen channel closed: stopping order processing",
-        "0x31480I": "failure when attempting to initialize the daemon's functions"
+        "0x31480I": "failure when attempting to initialize the daemon's functions",
+        "0x31453I": "TAP interface already created",
+        "0x44912I": "TAP interface has not been created"
     }
 }

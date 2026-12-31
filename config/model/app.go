@@ -20,9 +20,11 @@ type PathFiles struct {
 }
 
 type User struct {
-	Setting Settings
-	IPC     IPC
+	Setting     Settings
+	IPC         IPC
+	PrefixIfTap string
 }
+
 type IPC struct {
 	MaxLimiteConn int
 	MaxMsgBytes   int
