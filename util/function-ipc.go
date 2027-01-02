@@ -8,6 +8,7 @@ import (
 	"golang.org/x/sys/unix"
 )
 
+// function/ipc.go
 func AcquireLock(pathfile string) (*os.File, error) {
 	file, err := os.OpenFile(pathfile, os.O_CREATE|os.O_RDWR, 0600)
 	if err != nil {

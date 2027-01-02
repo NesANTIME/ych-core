@@ -15,7 +15,8 @@
         "Wx98294W": "the JSON message from the client could not be decoded",
         "Wx92837W": "An instance of the virtual machine is already active",
         "Wx23228W": "connection rejected: limit reached",
-        "Wx39480W": "he JSON message contains unexpected trailing data"
+        "Wx39480W": "the JSON message contains unexpected trailing data",
+        "Wx37196W": "The entered UUID is invalid"
     },
 
     "errors": {
@@ -39,6 +40,12 @@
         "0x83171I": "listen channel closed: stopping order processing",
         "0x31480I": "failure when attempting to initialize the daemon's functions",
         "0x31453I": "TAP interface already created",
-        "0x44912I": "TAP interface has not been created"
+        "0x44912I": "TAP interface has not been created",
+        "0x24799M": "failure to start the laboratory virtual machine; it was not defined correctly.",
+        "0x13818M": "the UUID is already associated with a virtual machine; readjusting.",
+        "0x84713M": "failure when attempting to start the virtual machine",
+        "0x17408M": "the virtual machine has started correctly.",
+        "0x10874M": "virtual machine process terminated",
+        "0x18371M": "the UUID is already associated with a virtual machine"
     }
 }

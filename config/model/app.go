@@ -3,6 +3,7 @@ package model
 type Configuration struct {
 	WorkDir  WorksDirs
 	PathFile PathFiles
+	Dev      UrlsDevelopment
 	User     User
 }
 
@@ -14,9 +15,14 @@ type WorksDirs struct {
 }
 
 type PathFiles struct {
-	Setting    string
-	SocketHear string
-	MachineIso string
+	Setting           string
+	SocketHear        string
+	VirtualMachineIso string
+}
+
+type UrlsDevelopment struct {
+	Repository string
+	ISO        string
 }
 
 type User struct {

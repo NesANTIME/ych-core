@@ -15,6 +15,14 @@ func Load() (*model.Configuration, error) {
 		err error
 	)
 
+	// valores por defecto
+
+	cfg.User.IPC.MaxMsgBytes = 64 * 1024
+	cfg.User.IPC.MaxLimiteConn = 2
+
+	cfg.Dev.ISO = "https://dl-cdn.alpinelinux.org/alpine/v3.25/releases/x86_64/alpine-virt-3.25.1-x86_64.iso"
+
+	// ---
 	// carga de directorios de trabajo
 
 	cfg.WorkDir.Config, err = util.DirExists(os.UserConfigDir, 0755)
@@ -67,6 +75,19 @@ func Load() (*model.Configuration, error) {
 
 	cfg.PathFile.Setting = filepath.Join(cfg.WorkDir.Config, "config.toml")
 	cfg.PathFile.SocketHear = filepath.Join(cfg.WorkDir.Runtime, "hear.sock")
+	cfg.PathFile.VirtualMachineIso = filepath.Join(cfg.WorkDir.Share, "alpine-linux-vych.iso")
+
+	// ---
+	// verificacion de archivos
+
+	if err := util.FindOutISO(&cfg); err != nil {
+		slog.Error("failed to prepare virtual machine ISO",
+			slog.String("component", "iso-manager"),
+			slog.Any("error", err),
+		)
+
+		return nil, err
+	}
 
 	// ---
 	// carga de ajustes el usuario
@@ -82,9 +103,6 @@ func Load() (*model.Configuration, error) {
 	}
 
 	cfg.User.Setting = *settings
-
-	cfg.User.IPC.MaxMsgBytes = 64 * 1024
-	cfg.User.IPC.MaxLimiteConn = 2
 
 	// ---
 

@@ -6,6 +6,7 @@ import (
 	"regexp"
 )
 
+// function/iftap.go
 func SanitizeLabName(name string, prefix string) string {
 	invalidChars := regexp.MustCompile(`[^A-Za-z0-9_-]`)
 	clean := invalidChars.ReplaceAllString(name, "")

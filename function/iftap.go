@@ -4,6 +4,7 @@ import (
 	"errors"
 	"log/slog"
 	"os"
+
 	"ych-core/config/model"
 	"ych-core/logger"
 	"ych-core/util"
@@ -35,6 +36,10 @@ func NewIfTap(name string, cfg *model.Configuration) *IfTap {
 			},
 		},
 	}
+}
+
+func (i *IfTap) GetName() string {
+	return i.name
 }
 
 func (i *IfTap) Create() error {

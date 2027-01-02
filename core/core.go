@@ -6,10 +6,14 @@ import (
 	"ych-core/function"
 	"ych-core/logger"
 	"ych-core/util"
+
+	"github.com/google/uuid"
 )
 
 func Start(controller *model.ContextProcess, cfg *model.Configuration) {
 	var (
+		ManagerMachines function.ManagerMachine = *function.NewManagerMachine()
+
 		channelHear = make(chan model.LangHear)
 		channelErr  = make(chan error, 1)
 	)
@@ -56,7 +60,22 @@ loop:
 
 			switch order.Type {
 			case "start-lab":
+				ManagerMachines.StartMachine(
+					laboratoryStart(
+						controller.Context,
+						function.NewIfTap(order.Name, cfg),
+						&order,
+					), cfg,
+				)
 
+			case "stop-lab":
+				id, err := uuid.Parse(order.Uuid)
+				if err != nil {
+					slog.Warn(logger.CodeWarn("Wx37196W"), slog.Any("error", err))
+					continue
+				}
+
+				ManagerMachines.StopMachine(id)
 			}
 		}
 	}
